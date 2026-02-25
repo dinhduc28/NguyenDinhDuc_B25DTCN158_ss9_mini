@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let names = ["iPhone 15", "Samsung S23", "Oppo Reno", "Xiaomi 13", "Nokia C20"];
+let prices = [1200, 900, 450, 600, 80];
+let stocks = [10, 5, 0, 8, 15];
+
+let run = true;
+
+while (run) {
+  let choice = prompt(`--- QUẢN LÝ KHO ---
+1. Sản phẩm giá > 500
+2. Kiểm tra dữ liệu
+3. Tổng giá trị kho
+4. Giảm giá 10%
+5. Tìm sản phẩm
+6. Báo cáo tồn kho
+7. Thoát
+Nhập lựa chọn:`);
+
+  if (choice === null) break;
+
+  switch (Number(choice)) {
+    case 1:
+      let list = names.filter((_, i) => prices[i] > 500);
+      alert(list.length ? list.join(", ") : "Không có sản phẩm");
+      break;
+
+    case 2:
+      let outStock = stocks.some(s => s === 0);
+      let allPrice = prices.every(p => p > 100);
+      alert(
+        `Hết hàng: ${outStock ? "Có" : "Không"}\nGiá > 100: ${allPrice ? "Đúng" : "Sai"}`
+      );
+      break;
+
+    case 3:
+      let total = prices.reduce((sum, p, i) => sum + p * stocks[i], 0);
+      alert("Tổng giá trị kho: " + total + " USD");
+      break;
+
+    case 4:
+      prices = prices.map(p => p * 0.9);
+      alert("Đã giảm giá 10%");
+      break;
+
+    case 5:
+      let key = prompt("Nhập tên cần tìm:");
+      if (!key) break;
+      key = key.toLowerCase();
+      let found = [];
+
+      names.forEach((n, i) => {
+        if (n.toLowerCase().includes(key)) {
+          found.push(`${n} - ${prices[i]} USD - ${stocks[i]} cái`);
+        }
+      });
+
+      alert(found.length ? found.join("\n") : "Không tìm thấy");
+      break;
+
+    case 6:
+      let report = stocks.map((s, i) =>
+        `${names[i]}: ${s > 0 ? "Còn hàng" : "Hết hàng"} (${s})`
+      );
+      alert(report.join("\n"));
+      break;
+
+    case 7:
+      run = false;
+      alert("Thoát chương trình");
+      break;
+
+    default:
+      alert("Nhập từ 1 đến 7");
+  }
+}
+    </script>
+</body>
+</html>
